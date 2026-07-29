@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Shopping Bag | Sparkle &amp; Shine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#2a0002",
+                        "surface": "#fff8f7",
+                        "surface-container": "#faeae9",
+                        "on-surface-variant": "#544341",
+                        "outline-variant": "#dac1bf",
+                        "error": "#ba1a1a"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex items-center gap-12">
+<a href="{{ url_for('index') }}" class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary uppercase">SPARKLE &amp; SHINE</a>
+<div class="hidden md:flex gap-8">
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="{{ url_for('index') }}">Home</a>
+<a class="font-hanken-grotesk text-label-caps text-primary border-b border-primary font-bold pb-1" href="{{ url_for('view_cart_route') }}">Cart</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="{{ url_for('view_order_history_route') }}">Order History</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="{{ url_for('view_cart_route') }}" class="material-symbols-outlined text-primary relative">
+  shopping_cart
+  <span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ cart_count }}</span>
+</a>
+</div>
+</nav>
+
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="max-w-4xl mx-auto px-4 mb-6">
+      {% for category, message in messages %}
+        <div class="p-4 mb-4 text-sm rounded-lg {% if category == 'error' %}bg-red-100 text-red-700 border border-red-300{% else %}bg-green-100 text-green-700 border border-green-300{% endif %}" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Cart Header -->
+<div class="mb-12 border-b border-outline-variant/30 pb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Your Shopping Bag</h1>
+<p class="font-body-md text-on-surface-variant italic">Refined selections for a timeless aesthetic.</p>
+</div>
+
+{% if not cart %}
+<!-- Empty State -->
+<div class="flex flex-col items-center justify-center py-16 text-center" id="empty-cart">
+<span class="material-symbols-outlined text-outline text-6xl mb-6">shopping_bag</span>
+<h2 class="font-headline-lg text-headline-md text-primary mb-4">Your cart is currently empty</h2>
+<p class="font-body-md text-on-surface-variant mb-10 max-w-md">Discovery awaits in our curated collection of fine jewellery.</p>
+<a class="px-8 py-4 bg-primary text-white font-label-caps rounded hover:scale-105 transition-all shadow-lg" href="{{ url_for('index') }}">Browse Collections</a>
+</div>
+{% else %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Cart Items Table Section -->
+<div class="lg:col-span-8">
+<div id="cart-content">
+<!-- Desktop Table Header -->
+<div class="hidden md:grid grid-cols-12 gap-4 border-b border-outline-variant/20 pb-4 mb-6">
+<div class="col-span-5"><span class="font-label-caps text-on-surface-variant opacity-70 uppercase tracking-widest">Product</span></div>
+<div class="col-span-2 text-center"><span class="font-label-caps text-on-surface-variant opacity-70 uppercase tracking-widest">Price</span></div>
+<div class="col-span-2 text-center"><span class="font-label-caps text-on-surface-variant opacity-70 uppercase tracking-widest">Quantity</span></div>
+<div class="col-span-3 text-right"><span class="font-label-caps text-on-surface-variant opacity-70 uppercase tracking-widest">Subtotal / Action</span></div>
+</div>
+
+{% for item in cart %}
+<!-- Cart Item Row -->
+<div class="cart-item-row group grid grid-cols-1 md:grid-cols-12 gap-4 py-6 items-center border-b border-outline-variant/10">
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-body-lg text-primary">{{ item.name }}</h3>
+<p class="text-xs text-on-surface-variant opacity-60">Product ID: #{{ item.id }}</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center font-body-md text-primary">Rs. {{ item.price }}</div>
+<div class="col-span-2 flex justify-center">
+<span class="font-body-md font-bold px-3 py-1 bg-surface-container rounded">{{ item.qty }}</span>
+</div>
+<div class="col-span-3 text-right flex flex-col items-end gap-2">
+<span class="font-headline-md text-body-lg text-primary font-bold">Rs. {{ item.price * item.qty }}</span>
+<form action="{{ url_for('remove_from_cart_route') }}" method="POST">
+  <input type="hidden" name="product_id" value="{{ item.id }}"/>
+  <button type="submit" class="flex items-center gap-1 text-xs text-red-600 hover:text-red-800 transition-colors">
+    <span class="material-symbols-outlined text-[14px]">close</span> Remove
+  </button>
+</form>
+</div>
+</div>
+{% endfor %}
+
+<!-- Actions Footer -->
+<div class="mt-8 flex justify-start">
+<a class="group flex items-center gap-2 font-label-caps text-primary hover:translate-x-[-4px] transition-transform duration-300" href="{{ url_for('index') }}">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+Continue Shopping
+</a>
+</div>
+</div>
+</div>
+
+<!-- Order Summary Sidebar -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container p-8 rounded sticky top-32">
+<h2 class="font-headline-md text-primary mb-8 border-b border-outline-variant/30 pb-4 uppercase tracking-widest text-[14px]">Order Summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Subtotal</span>
+<span class="font-body-md text-primary font-bold">Rs. {{ total }}</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Shipping</span>
+<span class="font-label-caps text-on-tertiary-container italic">Complimentary</span>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-6 mb-8">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-primary text-lg">Total Amount</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">Rs. {{ total }}</span>
+</div>
+</div>
+<div class="space-y-4">
+<a href="{{ url_for('checkout_route') }}" class="w-full py-4 bg-primary text-white font-label-caps text-sm rounded flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl">
+Proceed to Checkout
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+{% endif %}
+</main>
+
+<footer class="w-full py-12 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-6 bg-surface-container border-t border-outline-variant/20">
+<div class="flex flex-col items-center text-center max-w-4xl">
+<span class="font-display-lg text-headline-md tracking-tighter text-primary mb-4">SPARKLE &amp; SHINE</span>
+<p class="font-label-caps text-[10px] tracking-widest text-on-surface-variant/60 uppercase">© 2026 SPARKLE &amp; SHINE JEWELLERY STORE. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+</body>
+</html>

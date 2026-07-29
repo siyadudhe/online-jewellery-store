@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmed | AURELIAN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation-delay: 0.2s; }
+        .stagger-2 { animation-delay: 0.4s; }
+        .stagger-3 { animation-delay: 0.6s; }
+        
+        .drawing-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s ease-out forwards;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#574141",
+                    "on-surface-variant": "#544341",
+                    "surface-container": "#faeae9",
+                    "on-primary-fixed-variant": "#77302d",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#775e5e",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad7",
+                    "surface-container-high": "#f5e5e3",
+                    "primary-container": "#4a0e0e",
+                    "tertiary": "#210802",
+                    "on-background": "#221a19",
+                    "surface": "#fff8f7",
+                    "outline-variant": "#dac1bf",
+                    "on-primary-container": "#cc726d",
+                    "on-tertiary-container": "#af8172",
+                    "surface-tint": "#954742",
+                    "background": "#fff8f7",
+                    "tertiary-fixed-dim": "#efbbaa",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "tertiary-container": "#3b1c12",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-primary-fixed": "#3d0506",
+                    "inverse-on-surface": "#fdedeb",
+                    "secondary-fixed-dim": "#debfbe",
+                    "secondary": "#715858",
+                    "on-tertiary-fixed-variant": "#633d31",
+                    "secondary-container": "#fcdbda",
+                    "on-tertiary-fixed": "#30130a",
+                    "outline": "#877270",
+                    "surface-variant": "#efdfdd",
+                    "inverse-primary": "#ffb3ad",
+                    "on-surface": "#221a19",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#281717",
+                    "surface-container-low": "#fff0ef",
+                    "primary": "#2a0002",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#372e2d",
+                    "surface-container-highest": "#efdfdd",
+                    "secondary-fixed": "#fcdbda",
+                    "surface-dim": "#e6d7d5",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Transactional Header (TopNavBar variant for checkout flow) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-8 bg-surface/40 backdrop-blur-xl">
+<a class="font-display-lg text-headline-md tracking-widest text-primary uppercase" href="#">AURELIAN</a>
+<div class="hidden md:flex gap-12">
+<span class="font-label-caps text-on-surface-variant/40 line-through">01 BAG</span>
+<span class="font-label-caps text-on-surface-variant/40 line-through">02 DETAILS</span>
+<span class="font-label-caps text-primary font-bold">03 CONFIRMATION</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-[24px]">lock</span>
+<span class="font-label-caps text-on-surface-variant hidden md:inline">Secure Transaction</span>
+</div>
+</header>
+<main class="min-h-screen pt-32 pb-24 px-margin-mobile md:px-margin-desktop flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Atmospheric Background Element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-fixed/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+<!-- Success Message Content -->
+<div class="max-w-4xl w-full text-center fade-in-up">
+<!-- Refined Checkmark Icon -->
+<div class="mb-12 flex justify-center">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full text-primary" viewbox="0 0 100 100">
+<circle class="opacity-20" cx="50" cy="50" fill="none" r="48" stroke="currentColor" stroke-width="1"></circle>
+<path class="drawing-path" d="M30 52 L45 67 L70 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Thank you for your order, Alexandra</h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mx-auto mb-16 stagger-1 opacity-0 fill-mode-forwards">Your investment in timeless artisanship is being prepared with the utmost care. A confirmation email has been sent to your inbox.</p>
+<!-- Order Details Bento-ish Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter stagger-2 opacity-0 fill-mode-forwards text-left">
+<!-- Summary Card -->
+<div class="bg-surface-container/50 border border-outline-variant/30 p-8 rounded-lg backdrop-blur-sm">
+<span class="font-label-caps text-primary mb-6 block">Order Summary</span>
+<div class="flex justify-between items-end border-b border-outline-variant/20 pb-4 mb-4">
+<div>
+<p class="font-body-md text-on-surface-variant">Order Number</p>
+<p class="font-headline-md text-primary">#AUR-8829410</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>$4,650.00</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Complimentary Shipping</span>
+<span>$0.00</span>
+</div>
+<div class="flex justify-between font-headline-md text-primary pt-4 border-t border-outline-variant/20 mt-4">
+<span>Total</span>
+<span>$4,700.00</span>
+</div>
+</div>
+</div>
+<!-- Logistics Card -->
+<div class="bg-surface-container/50 border border-outline-variant/30 p-8 rounded-lg backdrop-blur-sm flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-primary mb-6 block">Delivery Logistics</span>
+<p class="font-body-md text-on-surface-variant mb-1">Shipping Address</p>
+<p class="font-body-lg text-primary leading-relaxed">
+                            Alexandra Sterling<br/>
+                            1200 Avenue of the Americas, Suite 400<br/>
+                            New York, NY 10036<br/>
+                            United States
+                        </p>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20">
+<p class="font-body-md text-on-surface-variant mb-1">Expected Arrival</p>
+<p class="font-headline-md text-primary">November 24 — 26, 2024</p>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="mt-16 flex flex-col md:flex-row gap-6 justify-center stagger-3 opacity-0 fill-mode-forwards">
+<a class="px-12 py-5 bg-primary text-on-primary font-label-caps tracking-widest hover:bg-primary/90 transition-all duration-300 transform hover:scale-105" href="#">
+                    Continue Shopping
+                </a>
+<button class="px-12 py-5 border border-primary text-primary font-label-caps tracking-widest hover:bg-primary/5 transition-all duration-300">
+                    Manage Order
+                </button>
+</div>
+</div>
+</main>
+<!-- Visual Break: Product Teaser (Subtle) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-y border-outline-variant/20 overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2">
+<img class="w-full aspect-[4/5] object-cover rounded-sm grayscale-[0.2] hover:grayscale-0 transition-all duration-700" data-alt="A high-end editorial close-up of a gold necklace lying on a silk cream fabric. The lighting is soft and warm, highlighting the intricate texture of the gold links and the delicate craftsmanship of the clasp. The atmosphere is quiet, expensive, and serene, using the brand's primary maroon as a subtle accent in the shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlUqXMU8FneZfo6K6t1Pw7uj-ah85BbXOG5fmAnVnW3towTZKbAWAg24AAhaN9ZF71SCM6RvJQ_mpqI8yqjgTh1pvzRAxFfxuB8m9bsCtPyHRPAgmzG3BIcEqYea4_qivffW8J8yT7NPQP75lNESwgSd6MQJaH--r3dq_Ebb94Nv6snUFMh4h8kpT5EX9OirWXQiqmxx0jsRyiJ7gNtgi3-aa25ts0KVtY6LyskK3SEh5t56EExO0Q"/>
+</div>
+<div class="w-full md:w-1/2 space-y-8">
+<span class="font-label-caps text-primary">The Aurelian Promise</span>
+<h2 class="font-display-lg text-headline-lg text-primary">Handcrafted to endure generations.</h2>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">Every piece leaving our atelier is accompanied by a certificate of authenticity and a lifetime care guarantee. We invite you to explore our care guide while you wait for your new heirloom.</p>
+<a class="inline-flex items-center gap-3 font-label-caps text-primary border-b border-primary pb-1 group" href="#">
+                        View Care Guide
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Shared Footer -->
+<footer class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-8 bg-surface-container border-t border-outline-variant/20">
+<span class="font-display-lg text-headline-md tracking-tighter text-primary">AURELIAN</span>
+<nav class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Sustainability</a>
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Artisanship</a>
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Care Guide</a>
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Bespoke Services</a>
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Privacy Policy</a>
+</nav>
+<p class="font-label-caps text-[10px] text-on-surface-variant/60 tracking-widest mt-8">© 2024 AURELIAN FINE JEWELLERY. ALL RIGHTS RESERVED.</p>
+</footer>
+<script>
+        // Micro-interaction for drawing the checkmark path on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Apply opacity-100 to staggered items
+            setTimeout(() => {
+                const staggered = document.querySelectorAll('.stagger-1, .stagger-2, .stagger-3');
+                staggered.forEach(el => el.classList.remove('opacity-0'));
+            }, 100);
+        });
+    </script>
+</body></html>

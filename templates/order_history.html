@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order History | Sparkle &amp; Shine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#2a0002",
+                    "surface": "#fff8f7",
+                    "surface-container": "#faeae9",
+                    "on-surface-variant": "#544341",
+                    "outline-variant": "#dac1bf"
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<a href="{{ url_for('index') }}" class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary uppercase">SPARKLE &amp; SHINE</a>
+<div class="hidden md:flex gap-12">
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="{{ url_for('index') }}">Home</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="{{ url_for('view_cart_route') }}">Cart</a>
+<a class="font-hanken-grotesk text-label-caps text-primary border-b border-primary font-bold pb-1" href="{{ url_for('view_order_history_route') }}">Order History</a>
+</div>
+<div class="flex items-center gap-6">
+<a href="{{ url_for('view_cart_route') }}" class="material-symbols-outlined text-primary relative">
+  shopping_cart
+  <span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ cart_count }}</span>
+</a>
+</div>
+</nav>
+
+<main class="pt-32 pb-24 min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="max-w-4xl mx-auto mb-6">
+      {% for category, message in messages %}
+        <div class="p-4 mb-4 text-sm rounded-lg {% if category == 'error' %}bg-red-100 text-red-700 border border-red-300{% else %}bg-green-100 text-green-700 border border-green-300{% endif %}" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Header -->
+<header class="mb-12">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Order History</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl font-body-md">
+Review your past orders recorded from orders.txt.
+</p>
+</header>
+
+{% if not history_content or history_content.strip() == "" %}
+<div class="bg-surface p-12 text-center rounded border border-outline-variant/30">
+  <p class="text-lg text-on-surface-variant italic">No previous orders found.</p>
+</div>
+{% else %}
+<div class="bg-surface shadow-md rounded-xl overflow-hidden border border-outline-variant/20 p-6 md:p-8">
+  <pre class="whitespace-pre-wrap font-mono text-sm leading-relaxed text-primary bg-surface-container/30 p-6 rounded border border-outline-variant/20">{{ history_content }}</pre>
+</div>
+{% endif %}
+
+</div>
+</main>
+
+<footer class="w-full py-12 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-6 bg-surface-container border-t border-outline-variant/20">
+<div class="flex flex-col items-center text-center max-w-4xl">
+<span class="font-display-lg text-headline-md tracking-tighter text-primary mb-4">SPARKLE &amp; SHINE</span>
+<p class="font-label-caps text-[10px] tracking-widest text-on-surface-variant/60 uppercase">© 2026 SPARKLE &amp; SHINE JEWELLERY STORE. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+</body>
+</html>

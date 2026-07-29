@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | AURELIAN FINE JEWELLERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#574141",
+                    "on-surface-variant": "#544341",
+                    "surface-container": "#faeae9",
+                    "on-primary-fixed-variant": "#77302d",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#775e5e",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad7",
+                    "surface-container-high": "#f5e5e3",
+                    "primary-container": "#4a0e0e",
+                    "tertiary": "#210802",
+                    "on-background": "#221a19",
+                    "surface": "#fff8f7",
+                    "outline-variant": "#dac1bf",
+                    "on-primary-container": "#cc726d",
+                    "on-tertiary-container": "#af8172",
+                    "surface-tint": "#954742",
+                    "background": "#fff8f7",
+                    "tertiary-fixed-dim": "#efbbaa",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "tertiary-container": "#3b1c12",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-primary-fixed": "#3d0506",
+                    "inverse-on-surface": "#fdedeb",
+                    "secondary-fixed-dim": "#debfbe",
+                    "secondary": "#715858",
+                    "on-tertiary-fixed-variant": "#633d31",
+                    "secondary-container": "#fcdbda",
+                    "on-tertiary-fixed": "#30130a",
+                    "outline": "#877270",
+                    "surface-variant": "#efdfdd",
+                    "inverse-primary": "#ffb3ad",
+                    "on-surface": "#221a19",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#281717",
+                    "surface-container-low": "#fff0ef",
+                    "primary": "#2a0002",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#372e2d",
+                    "surface-container-highest": "#efdfdd",
+                    "secondary-fixed": "#fcdbda",
+                    "surface-dim": "#e6d7d5",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .form-input-minimal {
+            border: none;
+            border-bottom: 1px solid #dac1bf;
+            background: transparent;
+            padding: 12px 0;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+        .form-input-minimal:focus {
+            outline: none;
+            border-bottom: 1px solid #2a0002;
+            ring: 0;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fff8f7;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dac1bf;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-primary">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary dark:text-primary-fixed uppercase" href="#">AURELIAN</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300" href="#">Shop</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300" href="#">Collections</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">person</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-20 px-margin-mobile md:px-margin-desktop min-h-screen max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-20">
+<!-- Left Side: Shipping Details -->
+<section class="flex-1">
+<div class="mb-12">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Shipping Information</h1>
+<p class="text-on-surface-variant font-body-md">Ensure your details are correct for secure, insured delivery.</p>
+</div>
+<form class="space-y-10">
+<div class="space-y-8">
+<div class="group relative">
+<label class="font-label-caps text-label-caps text-on-tertiary-fixed-variant block mb-1">Full Name</label>
+<input class="form-input-minimal font-body-md text-on-surface" placeholder="Alexandra Aurelia" type="text"/>
+</div>
+<div class="group relative">
+<label class="font-label-caps text-label-caps text-on-tertiary-fixed-variant block mb-1">Delivery Address</label>
+<input class="form-input-minimal font-body-md text-on-surface" placeholder="128 Mayfair Crescent" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="group relative">
+<label class="font-label-caps text-label-caps text-on-tertiary-fixed-variant block mb-1">City</label>
+<input class="form-input-minimal font-body-md text-on-surface" placeholder="London" type="text"/>
+</div>
+<div class="group relative">
+<label class="font-label-caps text-label-caps text-on-tertiary-fixed-variant block mb-1">Zip Code</label>
+<input class="form-input-minimal font-body-md text-on-surface" placeholder="W1J 8DJ" type="text"/>
+</div>
+</div>
+</div>
+<div class="pt-10 border-t border-outline-variant/20">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Payment Method</h2>
+<div class="flex gap-4">
+<button class="flex-1 py-4 border border-primary flex flex-col items-center justify-center gap-2 bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-label-caps text-[10px] tracking-widest">CREDIT CARD</span>
+</button>
+<button class="flex-1 py-4 border border-outline-variant/30 flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+<span class="font-label-caps text-[10px] tracking-widest text-on-surface-variant">BANK TRANSFER</span>
+</button>
+</div>
+</div>
+</form>
+</section>
+<!-- Right Side: Order Summary -->
+<aside class="w-full lg:w-[400px]">
+<div class="bg-surface-container/50 p-8 md:p-10 sticky top-32 border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 border-b border-outline-variant/30 pb-4">Order Summary</h2>
+<div class="space-y-8 mb-10">
+<!-- Item 1 -->
+<div class="flex gap-4 items-start">
+<div class="w-20 h-24 bg-surface flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A macro close-up of a brilliant-cut diamond engagement ring set in 18k yellow gold, resting on a soft velvet cream-colored cushion. The lighting is ethereal and warm, catching the prismatic fire of the stone. Professional high-end jewelry photography style with a shallow depth of field, focusing on the intricate craftsmanship of the band." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8onXxe0o5pjeZiOorAopKRzFkG9CyfqwjM0c8ZrPhujJtqBqFszmCnorteLNgc9rlx_2vd8P9QyzUxS-Dq8XR2kVISy2FG1NSXhhp80_09rvgTL8mEOtGIJrOSU4b_B6yJiiRt62Ht-HBQ8ayfi7itCF4_dDP5FbSUKaQtLYOBdwX_ExjTBQW-WPGhyyS2AeyzGcKXGyFfBafUHBtttYPGdqkZh16ZhN4bZdrv4PaNBZeS9jBDPkf"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-[16px] leading-tight text-primary">Diamond Ring</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mt-1">1.5 CARAT / 18K GOLD</p>
+</div>
+<span class="font-body-md text-primary mt-2">$3,200</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 items-start">
+<div class="w-20 h-24 bg-surface flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A delicate solid 18k gold chain necklace with a minimal teardrop pendant, draped elegantly over a textured linen surface. The scene is bathed in soft, diffused golden hour sunlight, creating a warm and luxurious atmosphere. The aesthetic is clean, sophisticated, and evokes a sense of timeless artisanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWtMNckwxGZ-7jwHsdf_9670tc0QvbsYDM18dcOI3HGphzZHiPbQPwbzSrrdFXOCz_35krVdK6XKFiDky148ZgBpNQbSFcpzb8yy7ux8Rrv1eSCdvOLNnLeT7_Bf1EGPV5pkRp-KtdwneSV8nU-yfjhyD_AVE-ol3vOkTo3etKLumbKFo9NodBHCP2gmpWRK9jVOi0vv89NGtrNU5sKh03NmNFaooyYO124QcdIz_lUqTJPWYV2-Bm"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-[16px] leading-tight text-primary">Gold Necklace</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mt-1">SNAKE CHAIN / 20 INCH</p>
+</div>
+<span class="font-body-md text-primary mt-2">$1,500</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 border-t border-outline-variant/30 pt-8">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-caps">SUBTOTAL</span>
+<span class="font-body-md">$4,700</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-caps">INSURED SHIPPING</span>
+<span class="font-body-md">COMPLIMENTARY</span>
+</div>
+<div class="flex justify-between items-center text-primary pt-4">
+<span class="font-headline-md text-[18px]">TOTAL</span>
+<span class="font-headline-md text-[20px]">$4,700</span>
+</div>
+</div>
+<button class="w-full mt-10 py-5 bg-primary text-on-primary font-label-caps tracking-[0.2em] text-[14px] transition-all hover:scale-[1.02] active:opacity-70 shadow-xl shadow-primary/10">
+                        PLACE ORDER
+                    </button>
+<div class="mt-6 flex items-center justify-center gap-2 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-label-caps text-[9px] tracking-widest">SECURE SSL ENCRYPTED CHECKOUT</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-8 bg-surface-container dark:bg-tertiary-container border-t border-outline-variant/20">
+<div class="font-display-lg text-headline-md tracking-tighter text-primary">AURELIAN</div>
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-6">
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Sustainability</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Artisanship</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Care Guide</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Bespoke Services</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Privacy Policy</a>
+</div>
+<p class="font-hanken-grotesk text-body-md text-secondary dark:text-secondary-fixed text-center opacity-70">
+            © 2024 AURELIAN FINE JEWELLERY. ALL RIGHTS RESERVED.
+        </p>
+</footer>
+<script>
+        // Subtle interaction for the "Place Order" button
+        const orderBtn = document.querySelector('button.bg-primary');
+        if (orderBtn) {
+            orderBtn.addEventListener('mouseenter', () => {
+                orderBtn.style.letterSpacing = '0.3em';
+            });
+            orderBtn.addEventListener('mouseleave', () => {
+                orderBtn.style.letterSpacing = '0.2em';
+            });
+        }
+
+        // Float label effect for minimal inputs
+        const inputs = document.querySelectorAll('.form-input-minimal');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.previousElementSibling.style.color = '#2a0002';
+                input.previousElementSibling.style.transform = 'translateY(-2px)';
+            });
+            input.addEventListener('blur', () => {
+                input.previousElementSibling.style.color = '#633d31';
+                input.previousElementSibling.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

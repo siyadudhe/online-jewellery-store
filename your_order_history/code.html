@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order History | AURELIAN FINE JEWELLERY</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#574141",
+                    "on-surface-variant": "#544341",
+                    "surface-container": "#faeae9",
+                    "on-primary-fixed-variant": "#77302d",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#775e5e",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad7",
+                    "surface-container-high": "#f5e5e3",
+                    "primary-container": "#4a0e0e",
+                    "tertiary": "#210802",
+                    "on-background": "#221a19",
+                    "surface": "#fff8f7",
+                    "outline-variant": "#dac1bf",
+                    "on-primary-container": "#cc726d",
+                    "on-tertiary-container": "#af8172",
+                    "surface-tint": "#954742",
+                    "background": "#fff8f7",
+                    "tertiary-fixed-dim": "#efbbaa",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "tertiary-container": "#3b1c12",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-primary-fixed": "#3d0506",
+                    "inverse-on-surface": "#fdedeb",
+                    "secondary-fixed-dim": "#debfbe",
+                    "secondary": "#715858",
+                    "on-tertiary-fixed-variant": "#633d31",
+                    "secondary-container": "#fcdbda",
+                    "on-tertiary-fixed": "#30130a",
+                    "outline": "#877270",
+                    "surface-variant": "#efdfdd",
+                    "inverse-primary": "#ffb3ad",
+                    "on-surface": "#221a19",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#281717",
+                    "surface-container-low": "#fff0ef",
+                    "primary": "#2a0002",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#372e2d",
+                    "surface-container-highest": "#efdfdd",
+                    "secondary-fixed": "#fcdbda",
+                    "surface-dim": "#e6d7d5",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .order-row:hover {
+            background-color: rgba(250, 234, 233, 0.5); /* surface-container */
+        }
+        .thin-border {
+            border-bottom-width: 0.5px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary dark:text-primary-fixed uppercase">
+            AURELIAN
+        </div>
+<div class="hidden md:flex gap-12">
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300 hover:scale-105 transition-transform duration-200" href="#">Home</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300 hover:scale-105 transition-transform duration-200" href="#">Shop</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300 hover:scale-105 transition-transform duration-200" href="#">Collections</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:scale-105 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-200 text-primary border-b border-primary font-bold pb-1">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-24 min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Breadcrumbs & Header -->
+<header class="mb-16">
+<div class="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest">
+<span>Account</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary font-bold">Order History</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Your Acquisitions</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl font-body-md">
+                    Review your past investments and heirloom selections. Every piece from Aurelian is recorded for your personal archive and care management.
+                </p>
+</header>
+<!-- Table Container with Soft Layering -->
+<div class="bg-surface shadow-[0_24px_48px_-12px_rgba(42,0,2,0.08)] rounded-xl overflow-hidden border border-outline-variant/20">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/30">
+<th class="py-6 px-8 font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Order Reference</th>
+<th class="py-6 px-8 font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Date of Purchase</th>
+<th class="py-6 px-8 font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Summary of Items</th>
+<th class="py-6 px-8 font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase text-right">Total Amount</th>
+<th class="py-6 px-8 font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Status</th>
+<th class="py-6 px-8"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Entry 1 -->
+<tr class="order-row transition-all duration-300">
+<td class="py-8 px-8 align-middle">
+<span class="font-headline-md text-headline-md text-primary">#ORD-9921</span>
+</td>
+<td class="py-8 px-8 align-middle text-on-surface-variant font-body-md">Oct 24, 2023</td>
+<td class="py-8 px-8 align-middle">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A macro studio photograph of a delicate 18k yellow gold diamond solitaire ring resting on a cream-colored silk fabric. The lighting is soft and atmospheric, highlighting the intricate facets of the diamond and the warm glow of the gold. Luxury minimalist aesthetic with a soft focus background in shades of beige and maroon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFDoFE6j3fIcXcu_vDhCF3ZHGPH2DZ75PVezrGLRcLs4TzyJIxhFDBVflLa9RbjLvvocdEKQZlEnI1YXsfRw8k9MUY4u5PObvvBLz7GHAtUs9KRQAzD7ReUMhOU19Fd6AS8Cz8iiGN7Vt-AJZ_QEJgOyuJUNn-Jo60-SbClQKQxZ2C-7HgRz00dclXVTCQJtyhZUd6RzD5RZD8VDjggpXFmwM3Ll2AcQf8SudM5WrBiEVh98qAGFIa"/>
+</div>
+<span class="font-body-md text-on-surface font-medium">Diamond Solitaire + 1 item</span>
+</div>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<span class="font-headline-md text-headline-md text-primary">$4,700.00</span>
+</td>
+<td class="py-8 px-8 align-middle">
+<span class="px-3 py-1 bg-surface-container-high text-primary font-label-caps text-[10px] tracking-widest uppercase rounded-full border border-outline-variant/40">Delivered</span>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<button class="hover:translate-x-1 transition-transform duration-300 text-primary-container">
+<span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</td>
+</tr>
+<!-- Entry 2 -->
+<tr class="order-row transition-all duration-300">
+<td class="py-8 px-8 align-middle">
+<span class="font-headline-md text-headline-md text-primary">#ORD-8854</span>
+</td>
+<td class="py-8 px-8 align-middle text-on-surface-variant font-body-md">Aug 12, 2023</td>
+<td class="py-8 px-8 align-middle">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Close-up photograph of a pair of high-end rose gold drop earrings encrusted with small pink sapphires. The earrings are presented on a minimalist stone pedestal with sharp editorial lighting and long, soft shadows. The overall mood is sophisticated, warm, and opulent, following a luxury brand visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJPxm0bvfxBzKWrHjxjDnmcFNUzCV5DgLe3BVvvyQISMMgGvXo-EHKCzx21wItms35k7c0r4a_VRDMrNkzKKYCAmaQze1Fwoa8flMu-DpT-9yo6dSUbAG3gjOxbnh6jUY674O52BPHKgFICneLNP7PKxktdFkJlrUZaLPVKa3c-reVpNSybeOUs7N8_TNZrpnrRIi1L32cxqWB9_sG6Hl7bT7AomqgFhzDg0Na4nRZuZSrJAzyOMmT"/>
+</div>
+<span class="font-body-md text-on-surface font-medium">Rose Gold Sapphires</span>
+</div>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<span class="font-headline-md text-headline-md text-primary">$2,250.00</span>
+</td>
+<td class="py-8 px-8 align-middle">
+<span class="px-3 py-1 bg-surface-container-high text-primary font-label-caps text-[10px] tracking-widest uppercase rounded-full border border-outline-variant/40">Delivered</span>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<button class="hover:translate-x-1 transition-transform duration-300 text-primary-container">
+<span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</td>
+</tr>
+<!-- Entry 3 -->
+<tr class="order-row transition-all duration-300">
+<td class="py-8 px-8 align-middle">
+<span class="font-headline-md text-headline-md text-primary">#ORD-7120</span>
+</td>
+<td class="py-8 px-8 align-middle text-on-surface-variant font-body-md">Jun 05, 2023</td>
+<td class="py-8 px-8 align-middle">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Artistic photography of a minimalist platinum necklace with a single round pearl. The necklace is draped over a sculptural piece of white marble. High-contrast lighting creates deep, clean shadows, emphasizing the sleek lines and metallic sheen. The style is modern, ethereal, and high-fashion editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2a9FkF6cqa-pbRR_KDSXrD11UaE0h2-7WR-EWc2n_CFkujfqaeZWRFdtAVW0JldXJjG3ir-h5nGwGLaCU0A0YnjoD6oZktiY-91DSk134Idy2kyd-uGAnbJcgavG5RDVjYKPibShLu_ha1AEY3LTzua0hiZ8MGBb593oT_tntiyA6kcyvrf5dekDydCNq4IZ8DMqPNTN-XCXKrvAITX2iGPQIqrboKiRoA78ARJ4Oh8Pind2P7OP6"/>
+</div>
+<span class="font-body-md text-on-surface font-medium">Platinum Pearl Strand</span>
+</div>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<span class="font-headline-md text-headline-md text-primary">$8,900.00</span>
+</td>
+<td class="py-8 px-8 align-middle">
+<span class="px-3 py-1 bg-surface-container-high text-primary font-label-caps text-[10px] tracking-widest uppercase rounded-full border border-outline-variant/40">Delivered</span>
+</td>
+<td class="py-8 px-8 align-middle text-right">
+<button class="hover:translate-x-1 transition-transform duration-300 text-primary-container">
+<span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Empty State / Support CTA -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="p-12 bg-surface-container border border-outline-variant/20 rounded-xl">
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Bespoke Inquiries</h3>
+<p class="font-body-md text-on-secondary-container mb-8">Can't find a specific past commission or looking to reorder a customized piece? Our artisans are available for consultation.</p>
+<button class="bg-[#D4AF37] text-primary px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest transition-transform duration-200 hover:scale-[1.02] active:opacity-70">
+                        Contact Concierge
+                    </button>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated lifestyle image of a person’s hands elegantly holding an ivory stationery card with a gold foil logo. The setting is a bright, sunlit study with high-end wooden furniture and soft morning light. The mood is calm, expensive, and personal, reinforcing the brand's commitment to high-touch customer service and quality craftsmanship." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDbJfr8rBcyGhOh8pNXi4NktP4PFK4BojDeDqiME3m1hgxtW6mHlyFdMYi9H2VKkCZZ-Fddimru7o3hH8w96LPIcM29IBKSofyoj0GGTzAT_1NgXwvOgR3yKpBMe36p3HDle2DUTik4alFZnOSQnn2Ri1KzJ6A9qxdLk8JJzprbn51DU4fblDKCBy7nuEZTjYwg6EvbOchkwFuh28iPQozqI_99nsUcKRPjLMtdXLI3zqUaREksyph')"></div>
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[2px] flex items-center justify-center">
+<div class="text-center px-8">
+<span class="material-symbols-outlined text-surface text-4xl mb-4">auto_awesome</span>
+<h4 class="font-display-lg text-headline-md text-surface uppercase tracking-widest">Care Guides</h4>
+<p class="text-surface/90 text-label-caps mt-2">Maintain your lifetime investment</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-8 bg-surface-container dark:bg-tertiary-container border-t border-outline-variant/20">
+<div class="font-display-lg text-headline-md tracking-tighter text-primary">AURELIAN</div>
+<div class="grid grid-cols-2 md:flex md:flex-wrap justify-center gap-x-12 gap-y-6 max-w-4xl text-center">
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Sustainability</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Artisanship</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Care Guide</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Bespoke Services</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container dark:text-on-tertiary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Privacy Policy</a>
+</div>
+<div class="mt-12 font-hanken-grotesk text-label-caps text-on-secondary-variant/60 text-[10px] tracking-widest uppercase">
+            © 2024 AURELIAN FINE JEWELLERY. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+<script>
+        // Simple scroll behavior for header
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-surface/95', 'shadow-sm');
+                nav.classList.remove('bg-surface/80');
+            } else {
+                nav.classList.add('bg-surface/80');
+                nav.classList.remove('bg-surface/95', 'shadow-sm');
+            }
+        });
+
+        // Hover animation for rows
+        document.querySelectorAll('.order-row').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateY(-2px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

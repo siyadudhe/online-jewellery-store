@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ethereal Diamond Ring | AURELIAN Fine Jewellery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#574141",
+                    "on-surface-variant": "#544341",
+                    "surface-container": "#faeae9",
+                    "on-primary-fixed-variant": "#77302d",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#775e5e",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad7",
+                    "surface-container-high": "#f5e5e3",
+                    "primary-container": "#4a0e0e",
+                    "tertiary": "#210802",
+                    "on-background": "#221a19",
+                    "surface": "#fff8f7",
+                    "outline-variant": "#dac1bf",
+                    "on-primary-container": "#cc726d",
+                    "on-tertiary-container": "#af8172",
+                    "surface-tint": "#954742",
+                    "background": "#fff8f7",
+                    "tertiary-fixed-dim": "#efbbaa",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "tertiary-container": "#3b1c12",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-primary-fixed": "#3d0506",
+                    "inverse-on-surface": "#fdedeb",
+                    "secondary-fixed-dim": "#debfbe",
+                    "secondary": "#715858",
+                    "on-tertiary-fixed-variant": "#633d31",
+                    "secondary-container": "#fcdbda",
+                    "on-tertiary-fixed": "#30130a",
+                    "outline": "#877270",
+                    "surface-variant": "#efdfdd",
+                    "inverse-primary": "#ffb3ad",
+                    "on-surface": "#221a19",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#281717",
+                    "surface-container-low": "#fff0ef",
+                    "primary": "#2a0002",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#372e2d",
+                    "surface-container-highest": "#efdfdd",
+                    "secondary-fixed": "#fcdbda",
+                    "surface-dim": "#e6d7d5",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 50%;
+        }
+        .luxury-shadow {
+            box-shadow: 0 20px 40px -15px rgba(42, 0, 2, 0.08);
+        }
+        .add-to-cart-shadow {
+            box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.4);
+        }
+        .image-zoom:hover img {
+            transform: scale(1.05);
+        }
+        /* Custom scrollbar for a luxury feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fff8f7; }
+        ::-webkit-scrollbar-thumb { background: #dac1bf; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim selection:text-primary">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex items-center gap-12">
+<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary uppercase" href="#">AURELIAN</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-hanken-grotesk text-label-caps text-primary border-b border-primary font-bold pb-1" href="#">Shop</a>
+<a class="font-hanken-grotesk text-label-caps text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-300" href="#">Collections</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+<button class="relative hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-white">2</span>
+</button>
+<button class="hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">person</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-12 font-label-caps text-label-caps text-on-surface-variant/60 uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Shop</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface-variant">Rings</span>
+</nav>
+<!-- Product Hero Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-20 items-start">
+<!-- Image Gallery (Bento Style/Asymmetric) -->
+<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2 overflow-hidden bg-surface-container-low aspect-[4/5] rounded-lg group luxury-shadow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up macro photography of a brilliant-cut diamond ring set in polished 18k white gold. The diamond captures and refracts light into spectacular prismatic colors. The setting is minimalist and elegant, placed against a soft-focus, cream-colored velvet background with warm, atmospheric lighting. The overall mood is one of understated opulence and timeless luxury, with every facet of the diamond crisp and clear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1riA0vPjwh8nRQAmEE2FAJvY2sSAzaAGOtTmI-vy0dZ252yCH34oc9AIiLGouPEnRhBUK03aE7_F_JZNqEQgVJ_04WSjlmGNt62glILFVo8mcHZdU6_a3rOn0viAdMXBvUMvg2DzC5yP7K7TrAgz4J3Syv96s77_U9WAzMqPnR0ejTjomT9_iTJq6E5u_ZoVnAIW1ZEKqP7pnCBdybxMY5XNtwXb2vB4oP35ba6BX_SEgWW4TpkRj"/>
+</div>
+<div class="overflow-hidden bg-surface-container-low aspect-square rounded-lg group luxury-shadow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A side view of the Ethereal Diamond Ring showing the intricate white gold prongs and the elevated setting. The lighting is soft and directional, highlighting the metallic sheen and the purity of the diamond's clarity. Set in a bright, modern light-mode studio environment with gentle shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJJO7-EfLy-STvnrTrDaBpK38QdLLhyXusJlVd2usprySbigDcMyaM4Gi-jujtt6TKOKEdCeOLbC2_9ue7v-D6z8jVbzo9Ss4xyt8sUdv5CHhZDAxDj4_-iWmCbNsUSSAxV_IAfQ8zQDle4ouPvvXTQ_OUw3TgJWHw1ZSGvYHqD0VZOkykOOZFBJztv9Vt-VllnVxx56-XCEDMnTIR5Db1Qr3HUuyyfkD12v0Mn2jxJ-D1C2Cbwli2"/>
+</div>
+<div class="overflow-hidden bg-surface-container-low aspect-square rounded-lg group luxury-shadow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Lifestyle shot of a delicate hand wearing the diamond ring, resting on a beige silk surface. The focus is sharp on the jewellery while the background remains softly blurred. The lighting is warm and natural, evoking a sense of calm and exclusivity consistent with high-end editorial jewellery photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNkTAFXOwnSU9tbDnaWCejGuNfjPxULSWzMcrbzNgI_frnJRNp29JnYB4FeP28yi3LoQSI6uF3BuYfqb0rmoDUIDsztkWNbBQzZ5fdvQvgE6VGgFzAqlTsR8lMocw0JCupIV75yiAJAH6MJdfY_nzwzwypop7qjhS5OEddavD2_tKjdmvHO9gjzdm4ioKCkwF_M9SvQ_HbKmGkGlYwzOluC8JhAmDz1iEuzf2NX0sjuZJZeZs36hNF"/>
+</div>
+</div>
+<!-- Product Details Sticky Column -->
+<div class="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
+<header class="space-y-4">
+<div class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] tracking-[0.2em] rounded-full uppercase">
+                        High Jewellery
+                    </div>
+<h1 class="font-display-lg text-headline-lg md:text-display-lg text-primary leading-tight">
+                        The Ethereal Diamond Ring
+                    </h1>
+<div class="flex items-baseline gap-4">
+<p class="font-headline-md text-primary">$3,500</p>
+<span class="text-on-surface-variant/40 font-body-md line-through text-sm">$4,200</span>
+</div>
+</header>
+<div class="prose prose-stone max-w-none">
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                        A stunning brilliant-cut diamond set in 18k white gold. Part of our signature celestial collection, this piece is designed to catch the light from every conceivable angle, mirroring the clarity of a star-filled night.
+                    </p>
+</div>
+<!-- Stock Indicator -->
+<div class="flex items-center gap-3 py-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-error"></span>
+</span>
+<span class="font-label-caps text-label-caps text-error tracking-widest uppercase">
+                        Limited Edition: 3 items remaining
+                    </span>
+</div>
+<!-- Selectors & Actions -->
+<div class="space-y-6 pt-6 border-t border-outline-variant/30">
+<!-- Size Selector -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Select Size (US)</label>
+<button class="text-[10px] font-label-caps text-primary underline tracking-widest uppercase hover:opacity-70 transition-opacity">Size Guide</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center font-hanken-grotesk text-sm hover:border-primary transition-all">5</button>
+<button class="w-12 h-12 rounded-full border-2 border-primary bg-primary/5 flex items-center justify-center font-hanken-grotesk text-sm font-bold">6</button>
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center font-hanken-grotesk text-sm hover:border-primary transition-all">7</button>
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center font-hanken-grotesk text-sm hover:border-primary transition-all">8</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant text-outline-variant flex items-center justify-center font-hanken-grotesk text-sm cursor-not-allowed" disabled="">9</button>
+</div>
+</div>
+<!-- Quantity and Button -->
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<div class="flex items-center border border-outline rounded-lg h-14 px-4 bg-surface-container-lowest">
+<button class="p-1 hover:text-primary" onclick="decrement()">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<input class="w-12 text-center bg-transparent border-none focus:ring-0 font-hanken-grotesk font-semibold" id="qty" max="3" min="1" type="number" value="1"/>
+<button class="p-1 hover:text-primary" onclick="increment()">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<button class="flex-1 bg-[#D4AF37] text-primary font-label-caps text-label-caps h-14 rounded-lg tracking-[0.2em] uppercase font-bold add-to-cart-shadow hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 group">
+                            Add to Cart
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Secondary Actions -->
+<div class="flex items-center justify-between pt-4">
+<button class="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+                            Add to Wishlist
+                        </button>
+<button class="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                            Share Piece
+                        </button>
+</div>
+</div>
+<!-- Product Features (Minimal Grid) -->
+<div class="grid grid-cols-2 gap-y-6 pt-10 border-t border-outline-variant/30">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-xl">verified</span>
+<div>
+<h4 class="font-hanken-grotesk font-semibold text-xs uppercase tracking-wider mb-1">Ethical Sourcing</h4>
+<p class="text-[11px] text-on-surface-variant/70 leading-relaxed">Conflict-free certified diamonds.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+<div>
+<h4 class="font-hanken-grotesk font-semibold text-xs uppercase tracking-wider mb-1">Secure Delivery</h4>
+<p class="text-[11px] text-on-surface-variant/70 leading-relaxed">Insured express shipping worldwide.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-xl">redeem</span>
+<div>
+<h4 class="font-hanken-grotesk font-semibold text-xs uppercase tracking-wider mb-1">Luxury Gift Wrap</h4>
+<p class="text-[11px] text-on-surface-variant/70 leading-relaxed">Packaged in signature suede box.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-xl">history_edu</span>
+<div>
+<h4 class="font-hanken-grotesk font-semibold text-xs uppercase tracking-wider mb-1">Certification</h4>
+<p class="text-[11px] text-on-surface-variant/70 leading-relaxed">GIA grading report included.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: The Artisanship (Editorial Content) -->
+<section class="mt-40 space-y-16">
+<div class="text-center max-w-2xl mx-auto space-y-6">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary italic">Designed by Light</h2>
+<div class="h-px w-20 bg-primary/20 mx-auto"></div>
+<p class="font-body-lg text-on-surface-variant leading-loose italic">
+                    "Every diamond we select undergoes a rigorous inspection that goes beyond the 4Cs. We look for a soul—a specific way the stone interacts with dawn and dusk."
+                </p>
+<cite class="block font-label-caps text-[10px] uppercase tracking-[0.3em] text-on-surface-variant/60">— Julian Aurelian, Master Jeweller</cite>
+</div>
+<div class="relative h-[600px] w-full rounded-2xl overflow-hidden luxury-shadow">
+<img class="w-full h-full object-cover" data-alt="Cinematic wide shot of a master jeweller's workspace in a high-end atelier. Natural sunlight streams through large windows onto a wooden workbench covered with specialized tools, sketches, and loose diamonds. The atmosphere is warm, dusty, and artistic, emphasizing the craftsmanship and heritage behind every piece of jewellery. Soft cream and gold color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt4Jv3DtAvMCpLH68kCuj_xuTew6iCExKAhn0yy7ACT1oVUZM56oI65-47StM3WMonZ2jxz4ecDflAW1HRjC2w_Hl2uRLsAe2QBE9IVzACXjesxpUb0QdGygr_PS357MYkeT_qIvywXM9AOT2utu_Z9bOdjaitbk5vsv7NIoIYXMIyMrEyzUFru3oKUKp0lcdZ1aeJGfaxzXqVIizDS5Ni4myNH2iCa0l4SSBcR-9c7kIJ0MajdvL1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+<div class="absolute bottom-12 left-12 right-12 flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="max-w-md text-white">
+<h3 class="font-display-lg text-headline-md mb-4">A Legacy of Luster</h3>
+<p class="font-body-md text-white/80">Hand-set in our London studio, each Ethereal ring takes over 40 hours of meticulous craftsmanship to perfect.</p>
+</div>
+<button class="bg-surface/10 backdrop-blur-md border border-white/30 text-white font-label-caps text-label-caps px-8 py-4 rounded-full uppercase tracking-widest hover:bg-white hover:text-primary transition-all">
+                        Explore the Atelier
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-8 bg-surface-container border-t border-outline-variant/20">
+<a class="font-display-lg text-headline-md tracking-tighter text-primary" href="#">AURELIAN</a>
+<nav class="flex flex-wrap justify-center gap-x-12 gap-y-4 max-w-4xl">
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Sustainability</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Artisanship</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Care Guide</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Bespoke Services</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-hanken-grotesk text-label-caps text-on-secondary-container hover:text-primary transition-colors hover:translate-x-1 transition-transform duration-300" href="#">Privacy Policy</a>
+</nav>
+<div class="flex items-center gap-6 py-8">
+<a class="text-on-secondary-container hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-secondary-container hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">camera</span></a>
+<a class="text-on-secondary-container hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+<p class="font-hanken-grotesk text-label-caps text-[10px] text-on-secondary-container/60 tracking-widest">
+            © 2024 AURELIAN FINE JEWELLERY. ALL RIGHTS RESERVED.
+        </p>
+</footer>
+<script>
+        function increment() {
+            const input = document.getElementById('qty');
+            const val = parseInt(input.value);
+            if (val < 3) input.value = val + 1;
+        }
+
+        function decrement() {
+            const input = document.getElementById('qty');
+            const val = parseInt(input.value);
+            if (val > 1) input.value = val - 1;
+        }
+
+        // Simple scroll reveal for header transparency
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('bg-surface/95', 'py-3');
+                header.classList.remove('bg-surface/80', 'py-4');
+            } else {
+                header.classList.remove('bg-surface/95', 'py-3');
+                header.classList.add('bg-surface/80', 'py-4');
+            }
+        });
+    </script>
+</body></html>
